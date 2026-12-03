@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umfrage Abschlussfahrt</title>
+<style>
+:root{--ink:#1d2b36;--muted:#5d6b75;--teal:#0f4c5c;--teal-2:#e2eef0;--accent:#d9590f;--accent-2:#fde8da;--bg:#faf7f2;--card:#fff;--line:#e4ddd2;--ok:#2a7d4f;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:var(--teal);color:#fff;border-radius:var(--r);padding:22px 24px 18px;position:relative;overflow:hidden}
+.hero h1{margin:0 0 4px;font-size:1.6rem;letter-spacing:-.01em}
+.hero p{margin:0;opacity:.88;max-width:50ch}
+.hero svg{position:absolute;right:-6px;bottom:-4px;width:210px;opacity:.22;pointer-events:none}
+.tabs{display:flex;gap:6px;margin-top:16px;position:relative}
+.tab{border:0;background:rgba(255,255,255,.15);color:#fff;padding:7px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+.tab[aria-selected=true]{background:#fff;color:var(--teal);font-weight:600}
+.progress{margin-top:18px}
+.steps{display:flex;gap:4px;list-style:none;padding:0;margin:0 0 6px;flex-wrap:wrap}
+.steps li{flex:1;min-width:70px;font-size:.78rem;color:var(--muted);text-align:center}
+.steps li button{all:unset;cursor:pointer;display:block;padding-top:8px;border-top:4px solid var(--line);width:100%}
+.steps li.done button{border-color:var(--teal);color:var(--teal)}
+.steps li.cur button{border-color:var(--accent);color:var(--ink);font-weight:600}
+.steps li button:focus-visible{outline:3px solid #9cc9d3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-top:16px}
+.card h2{margin:0 0 4px;font-size:1.3rem}
+.card .intro{color:var(--muted);margin:0 0 22px}
+.q{margin:0 0 28px}
+.q-label{font-weight:600;display:block;margin-bottom:4px}
+.q-hint{color:var(--muted);font-size:.88rem;margin:-2px 0 10px}
+.q-msg{color:var(--accent);font-size:.85rem;margin:6px 0 0;min-height:1em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.95rem;cursor:pointer;color:var(--ink);transition:background .12s,border-color .12s}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip[aria-pressed=true]::before{content:"✓ "}
+.rating-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.rating-row:last-child{border-bottom:0}
+.scale{display:flex;gap:4px}
+.scale button{width:38px;height:36px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font:inherit;cursor:pointer;color:var(--ink)}
+.scale button:hover{border-color:var(--accent)}
+.scale button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.scale-legend{display:flex;justify-content:flex-end;gap:4px;font-size:.75rem;color:var(--muted);margin-bottom:2px}
+input[type=text],textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+textarea{resize:vertical}
+input:focus,textarea:focus,button:focus-visible,.drop:focus-within{outline:3px solid #9cc9d3;outline-offset:1px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:6px 0 2px}
+.range-val{font-weight:700;color:var(--accent);font-size:1.1rem}
+.range-val.unset{color:var(--muted);font-weight:400;font-size:.95rem;font-style:italic}
+.range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.83rem}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:4px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--teal);background:#fff;color:var(--teal);padding:10px 18px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--teal-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(.95)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{padding:6px 12px;font-size:.88rem}
+.linkbtn{all:unset;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:.88rem}
+.sum-step{margin-bottom:20px}
+.sum-step h3{display:flex;justify-content:space-between;align-items:baseline;font-size:1rem;margin:0 0 6px;padding-bottom:4px;border-bottom:2px solid var(--teal-2)}
+.sum-step dl{margin:0;display:grid;grid-template-columns:minmax(140px,40%) 1fr;gap:4px 14px;font-size:.93rem}
+.sum-step dt{color:var(--muted)}
+.sum-step dd{margin:0}
+.sum-step dd.empty{color:#a7a29a;font-style:italic}
+.submit-box{background:var(--accent-2);border-radius:12px;padding:18px;margin-top:8px}
+.submit-box h3{margin:0 0 6px}
+.submit-box ol{margin:6px 0 14px;padding-left:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{font-size:.88rem;color:var(--muted)}
+.ok{color:var(--ok);font-weight:600}
+.warn{background:#fff6e5;border-left:4px solid #e0a100;padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 18px}
+/* Auswertung */
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;cursor:pointer;background:#fdfbf8;margin:14px 0}
+.drop.over{border-color:var(--teal);background:var(--teal-2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:1.5rem;color:var(--teal);line-height:1.2}
+.kpi span{font-size:.82rem;color:var(--muted)}
+.eq{margin:0 0 24px}
+.eq h4{margin:0 0 8px;font-size:.98rem}
+.eq .sub{font-size:.83rem;color:var(--muted);font-weight:400}
+.bar-row{display:grid;grid-template-columns:minmax(120px,36%) 1fr 92px;gap:10px;align-items:center;font-size:.9rem;padding:3px 0}
+.bar{height:12px;background:var(--teal-2);border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--teal);border-radius:6px}
+.bar.acc>i{background:var(--accent)}
+.bar-row .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem}
+.stats b{color:var(--teal)}
+.texts{list-style:none;margin:0;padding:0;font-size:.92rem}
+.texts li{padding:7px 10px;background:#fbf8f3;border-radius:8px;margin-bottom:5px}
+.texts li small{color:var(--muted)}
+@media (max-width:560px){
+ .rating-row{grid-template-columns:1fr}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .sum-step dl{grid-template-columns:1fr}
+ .sum-step dd{margin-bottom:6px}
+ .bar-row{grid-template-columns:1fr 70px}
+ .bar-row .bar{grid-column:1/-1;order:3}
+ .steps li{min-width:44px;font-size:0}
+ .steps li.cur{font-size:.75rem}
+ .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="hero">
+  <svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="150" cy="34" r="20" fill="#fff"/><path d="M0 110 L50 50 L80 80 L115 38 L170 110Z" fill="#fff"/><path d="M0 98 Q25 88 50 98 T100 98 T150 98 T200 98 V110 H0Z" fill="#fff"/></svg>
+  <h1>Unsere Abschlussfahrt</h1>
+  <p>Wohin soll es gehen und was wollen wir erleben? Mach mit, das dauert etwa 5 Minuten.</p>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="tab-survey" aria-selected="true" aria-controls="survey">Umfrage</button>
+   <button class="tab" role="tab" id="tab-eval" aria-selected="false" aria-controls="eval">Auswertung (Lehrkraft)</button>
+  </div>
+ </header>
+
+ <section id="survey" role="tabpanel" aria-labelledby="tab-survey">
+  <nav class="progress" aria-label="Fortschritt"><ol class="steps" id="steps"></ol></nav>
+  <div class="card" id="main"></div>
+ </section>
+
+ <section id="eval" role="tabpanel" aria-labelledby="tab-eval" hidden>
+  <div class="card">
+   <h2>Auswertung</h2>
+   <p class="intro">Lade die abgegebenen Antwort-Dateien (.json) hoch. Tipp: In der Moodle-Aufgabe „Alle Abgaben herunterladen“ wählen, die ZIP-Datei entpacken und alle JSON-Dateien auf einmal auswählen. Die Daten werden nur in deinem Browser verarbeitet und nirgendwohin gesendet.</p>
+   <label class="drop" id="drop"><input type="file" id="files" accept=".json,application/json" multiple hidden>
+    <strong>Dateien auswählen</strong> oder hierher ziehen</label>
+   <div class="row">
+    <button class="btn small" id="demo">Beispieldaten ansehen</button>
+    <button class="btn small" id="csv" disabled>Als CSV exportieren (Excel)</button>
+    <button class="btn small" id="clear" disabled>Leeren</button>
+   </div>
+   <p class="note" id="evalMsg" aria-live="polite"></p>
+  </div>
+  <div id="evalOut"></div>
+ </section>
+</div>
+
+<script>
+"use strict";
+const STEPS=[
+{title:"Über dich",intro:"Schön, dass du mitplanst! Deine Antworten helfen, eine Fahrt zu finden, die möglichst vielen gefällt.",qs:[
+ {id:"name",type:"text",label:"Dein Name",hint:"Optional. Lass das Feld leer, wenn du anonym antworten möchtest.",ph:"z. B. Lea M."},
+ {id:"klasse",type:"text",label:"Klasse / Kurs",ph:"z. B. 10b"},
+ {id:"vorfreude",type:"range",label:"Wie sehr freust du dich auf die Abschlussfahrt?",min:1,max:10,step:1,lo:"gar nicht",hi:"riesig",fmt:v=>v+" von 10"}
+]},
+{title:"Das Ziel",intro:"Zuerst: Worum soll es bei der Fahrt gehen und wohin soll sie führen?",qs:[
+ {id:"zweck",type:"multi",max:3,label:"Worum soll es bei der Fahrt vor allem gehen?",hint:"Wähle bis zu 3.",options:["Gemeinschaft als Klasse erleben","Spaß & Party","Etwas Neues entdecken","Etwas lernen (Kultur, Geschichte)","Abenteuer & Action","Entspannen & abschalten","Gemeinsam Abschied feiern"]},
+ {id:"art",type:"multi",max:2,label:"Welche Art von Fahrt wünschst du dir?",hint:"Wähle bis zu 2.",options:["Städtereise","Natur & Outdoor","Meer & Strand","Berge","Kultur & Geschichte","Sport & Action"]},
+ {id:"region",type:"single",label:"Inland oder Ausland?",options:["In Deutschland","Europäisches Ausland","Ist mir egal"]},
+ {id:"ziele",type:"rating",label:"Wie findest du diese Reiseziele?",hint:"1 = gar nicht, 5 = super. Ziele, zu denen du keine Meinung hast, kannst du auslassen.",items:["Berlin","Hamburg","München","Ostsee (z. B. Rügen)","Alpen / Gardasee","Prag","Amsterdam","Barcelona","London","Rom"]},
+ {id:"eigenesZiel",type:"text",label:"Dein eigener Vorschlag",hint:"Fehlt oben ein Ziel?",ph:"z. B. Kopenhagen"}
+]},
+{title:"Der Rahmen",intro:"Wie lange, wann, wie teuer, und wie kommen wir hin?",qs:[
+ {id:"dauer",type:"single",label:"Wie lange soll die Fahrt dauern?",options:["3 Tage","4 Tage","5 Tage","1 Woche"]},
+ {id:"zeitraum",type:"multi",exclusive:"Ist mir egal",label:"Welcher Zeitraum passt?",hint:"Mehrfachauswahl möglich.",options:["März / April","Mai / Juni","September / Oktober","Ist mir egal"]},
+ {id:"budget",type:"range",label:"Wie viel darf die Fahrt pro Person höchstens kosten?",hint:"Inklusive Anreise, Unterkunft und Programm.",min:100,max:800,step:25,lo:"100 €",hi:"800 €",fmt:v=>"bis "+v+" €"},
+ {id:"anreise",type:"single",label:"Wie möchtest du anreisen?",options:["Bus","Bahn","Flugzeug","Ist mir egal"]},
+ {id:"unterkunft",type:"multi",max:2,label:"Welche Unterkunft bevorzugst du?",hint:"Wähle bis zu 2.",options:["Jugendherberge","Hostel","Hotel","Ferienhaus (Selbstversorger)","Camping"]},
+ {id:"zimmer",type:"single",label:"Wie groß dürfen die Zimmer sein?",options:["2er-Zimmer","3–4er-Zimmer","5–6er-Zimmer","Ist mir egal"]}
+]},
+{title:"Das Programm",intro:"Was wollt ihr vor Ort erleben?",qs:[
+ {id:"aktivitaeten",type:"multi",max:5,label:"Welche Aktivitäten interessieren dich?",hint:"Wähle bis zu 5.",options:["Stadtführung / Rallye","Museen & Ausstellungen","Freizeitpark","Wandern & Natur","Wassersport","Klettern / Hochseilgarten","Konzert, Theater oder Musical","Shopping","Abendprogramm / Party","Escape Room","Strand & Baden","Sportturnier"]},
+ {id:"freizeit",type:"range",label:"Wie viel festes Programm, wie viel Freizeit?",min:0,max:100,step:10,lo:"viel Programm",hi:"viel Freizeit",fmt:v=>(100-v)+" % Programm · "+v+" % Freizeit"},
+ {id:"highlight",type:"text",label:"Was wäre dein absolutes Highlight?",ph:"z. B. Sonnenaufgang am Meer"}
+]},
+{title:"Organisation",intro:"Eine gute Fahrt wird von vielen gemeinsam geplant.",qs:[
+ {id:"mithilfe",type:"multi",exclusive:"Lieber nicht",label:"Wobei würdest du bei der Planung mithelfen?",hint:"Mehrfachauswahl möglich.",options:["Finanzen & Klassenkasse","Programm planen","Unterkunft & Anreise recherchieren","Infos & Kommunikation","Aktionen zum Geldsammeln","Lieber nicht"]},
+ {id:"geld",type:"multi",label:"Wie könnten wir die Klassenkasse aufbessern?",hint:"Mehrfachauswahl möglich.",options:["Kuchenverkauf","Sponsorenlauf","Stand beim Schulfest","Flohmarkt","Monatlich ansparen"]},
+ {id:"essen",type:"single",label:"Wie ernährst du dich?",hint:"Wichtig für Unterkunft und Verpflegung.",options:["Alles","Vegetarisch","Vegan","Anderes (bitte unten notieren)"]},
+ {id:"hinweise",type:"textarea",label:"Wünsche, Bedenken oder Hinweise an die Lehrkraft",ph:"Hier ist Platz für alles, was dir noch wichtig ist."}
+]}
+];
+const Q={};STEPS.forEach(s=>s.qs.forEach(q=>Q[q.id]=q));
+const KEY="abschlussfahrt-umfrage-v1";
+const FORMAT="abschlussfahrt-umfrage";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=(n,d=1)=>n.toLocaleString("de-DE",{maximumFractionDigits:d});
+
+let A={},rid=null,step=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){A=s.A||{};rid=s.rid;step=Math.min(s.step||0,STEPS.length);}}catch(e){}
+if(!rid)rid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+function save(){try{localStorage.setItem(KEY,JSON.stringify({A,rid,step}))}catch(e){}}
+
+/* ---------- Umfrage ---------- */
+function isEmpty(v){return v==null||v===""||(Array.isArray(v)&&!v.length)||(typeof v==="object"&&!Array.isArray(v)&&!Object.keys(v).length)}
+function renderSteps(){
+ const names=[...STEPS.map(s=>s.title),"Abschicken"];
+ $("#steps").innerHTML=names.map((n,i)=>`<li class="${i<step?"done":i===step?"cur":""}"><button data-go="${i}" ${i===step?'aria-current="step"':""}>${i+1}. ${n}</button></li>`).join("");
+}
+function qHTML(q){
+ const v=A[q.id],forA=["text","textarea","range"].includes(q.type)?`for="f_${q.id}"`:"";
+ let h=`<div class="q"><label class="q-label" id="l_${q.id}" ${forA}>${q.label}</label>`;
+ if(q.hint)h+=`<p class="q-hint">${q.hint}</p>`;
+ if(q.type==="text")h+=`<input type="text" id="f_${q.id}" data-id="${q.id}" placeholder="${esc(q.ph||"")}" value="${esc(v||"")}" maxlength="120">`;
+ else if(q.type==="textarea")h+=`<textarea id="f_${q.id}" data-id="${q.id}" rows="4" placeholder="${esc(q.ph||"")}" maxlength="1500">${esc(v||"")}</textarea>`;
+ else if(q.type==="single"||q.type==="multi"){
+  h+=`<div class="chips" role="group" aria-labelledby="l_${q.id}">`+q.options.map((o,i)=>{
+   const on=q.type==="single"?v===o:(v||[]).includes(o);
+   return `<button type="button" class="chip" data-id="${q.id}" data-i="${i}" aria-pressed="${on}">${esc(o)}</button>`}).join("")+`</div><p class="q-msg" id="m_${q.id}" aria-live="polite"></p>`;
+ }else if(q.type==="rating"){
+  h+=`<div class="scale-legend" aria-hidden="true"><span>1 = gar nicht … 5 = super</span></div>`;
+  h+=q.items.map((it,i)=>`<div class="rating-row"><span>${esc(it)}</span><div class="scale" role="group" aria-label="${esc(it)}">`+
+   [1,2,3,4,5].map(n=>`<button type="button" data-id="${q.id}" data-item="${i}" data-n="${n}" aria-pressed="${(v||{})[it]===n}" aria-label="${esc(it)}: ${n} von 5">${n}</button>`).join("")+`</div></div>`).join("");
+ }else if(q.type==="range"){
+  const set=v!=null,val=set?v:q.min+Math.round((q.max-q.min)/2/q.step)*q.step;
+  h+=`<output id="o_${q.id}" class="range-val ${set?"":"unset"}">${set?q.fmt(v):"Bewege den Regler"}</output>
+   <input type="range" id="f_${q.id}" data-id="${q.id}" min="${q.min}" max="${q.max}" step="${q.step}" value="${val}">
+   <div class="range-ends"><span>${q.lo}</span><span>${q.hi}</span></div>`;
+ }
+ return h+"</div>";
+}
+function render(){
+ renderSteps();
+ const m=$("#main");
+ if(step===STEPS.length){renderSummary();return}
+ const s=STEPS[step];
+ m.innerHTML=`<h2>${s.title}</h2><p class="intro">${s.intro}</p>`+s.qs.map(qHTML).join("")+
+  `<div class="nav"><button class="btn" data-go="${step-1}" ${step===0?"disabled":""}>← Zurück</button><button class="btn primary" data-go="${step+1}">${step===STEPS.length-1?"Zur Übersicht →":"Weiter →"}</button></div>`;
+}
+function answerText(q,v){
+ if(isEmpty(v))return null;
+ if(q.type==="multi")return v.join(", ");
+ if(q.type==="rating")return Object.entries(v).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${k} (${n})`).join(", ");
+ if(q.type==="range")return q.fmt(v);
+ return String(v);
+}
+function renderSummary(){
+ const all=Object.values(Q).filter(q=>q.id!=="name"),done=all.filter(q=>!isEmpty(A[q.id])).length;
+ let h=`<h2>Fast geschafft!</h2><p class="intro">Prüfe deine Antworten. Mit „Ändern“ springst du zurück zum jeweiligen Abschnitt.</p>`;
+ if(done<all.length*0.6)h+=`<p class="warn">Du hast erst ${done} von ${all.length} Fragen beantwortet. Je mehr du ausfüllst, desto besser können wir planen.</p>`;
+ h+=STEPS.map((s,i)=>`<div class="sum-step"><h3>${s.title} <button class="linkbtn" data-go="${i}">Ändern</button></h3><dl>`+
+  s.qs.map(q=>{const t=answerText(q,A[q.id]);return `<dt>${q.label}</dt><dd class="${t?"":"empty"}">${t?esc(t):(q.id==="name"?"anonym":"keine Angabe")}</dd>`}).join("")+`</dl></div>`).join("");
+ h+=`<div class="submit-box"><h3>So gibst du deine Antworten ab</h3>
+  <ol><li>Klicke auf <b>„Antworten herunterladen“</b>. Eine kleine Datei wird gespeichert.</li>
+  <li>Lade diese Datei in Moodle in der Aufgabe zur Abschlussfahrt hoch.</li></ol>
+  <div class="row"><button class="btn primary" id="dl">Antworten herunterladen</button><button class="btn" id="cp">Als Text kopieren</button><span id="dlMsg" class="ok" aria-live="polite"></span></div>
+  <p class="note" style="margin:12px 0 0">Klappt der Download nicht? Kopiere den Text und füge ihn in Moodle als Online-Text ein.</p></div>
+  <div class="nav" style="margin-top:18px"><button class="btn" data-go="${STEPS.length-1}">← Zurück</button><button class="btn" id="reset">Alles löschen und neu beginnen</button></div>`;
+ $("#main").innerHTML=h;
+}
+function payload(){return{format:FORMAT,version:1,rid,eingereicht:new Date().toISOString(),answers:A}}
+function plainText(){
+ let t="UMFRAGE ABSCHLUSSFAHRT\n";
+ STEPS.forEach(s=>{t+=`\n== ${s.title} ==\n`;s.qs.forEach(q=>{t+=`${q.label}: ${answerText(q,A[q.id])||"–"}\n`})});
+ return t+"\n--- Daten (bitte nicht verändern) ---\n"+JSON.stringify(payload());
+}
+function flash(id,msg){const e=$(id);if(e){e.textContent=msg;setTimeout(()=>{if(e.textContent===msg)e.textContent=""},3500)}}
+function setChips(id){document.querySelectorAll(`.chip[data-id="${id}"]`).forEach(b=>{const q=Q[id],o=q.options[+b.dataset.i];b.setAttribute("aria-pressed",q.type==="single"?A[id]===o:(A[id]||[]).includes(o))})}
+
+$("#survey").addEventListener("click",e=>{
+ const go=e.target.closest("[data-go]");
+ if(go&&!go.disabled){step=Math.max(0,Math.min(STEPS.length,+go.dataset.go));save();render();$("#survey").scrollIntoView({behavior:"smooth",block:"start"});return}
+ const chip=e.target.closest(".chip");
+ if(chip){
+  const id=chip.dataset.id,q=Q[id],o=q.options[+chip.dataset.i];
+  if(q.type==="single")A[id]=A[id]===o?undefined:o;
+  else{let arr=[...(A[id]||[])];
+   if(arr.includes(o))arr=arr.filter(x=>x!==o);
+   else if(q.exclusive===o)arr=[o];
+   else{arr=arr.filter(x=>x!==q.exclusive);
+    if(q.max&&arr.length>=q.max){flash("#m_"+id,`Höchstens ${q.max} möglich. Nimm erst eine Auswahl zurück.`);return}
+    arr.push(o)}
+   A[id]=arr.length?arr:undefined}
+  save();setChips(id);return}
+ const sb=e.target.closest(".scale button");
+ if(sb){const id=sb.dataset.id,it=Q[id].items[+sb.dataset.item],n=+sb.dataset.n,r={...(A[id]||{})};
+  if(r[it]===n)delete r[it];else r[it]=n;A[id]=r;save();
+  sb.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",r[it]===+b.dataset.n));return}
+ if(e.target.id==="dl"){
+  const name=(A.name||"anonym").replace(/[^\wäöüÄÖÜß-]+/g,"_").slice(0,30);
+  const blob=new Blob([JSON.stringify(payload(),null,1)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`Abschlussfahrt_${name}_${rid.slice(0,6)}.json`;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+  flash("#dlMsg","Datei gespeichert. Jetzt in Moodle hochladen!");return}
+ if(e.target.id==="cp"){
+  const t=plainText();
+  const fb=()=>{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");flash("#dlMsg","Kopiert!")}catch(x){flash("#dlMsg","Kopieren nicht möglich")}ta.remove()};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>flash("#dlMsg","Kopiert!"),fb);else fb();return}
+ if(e.target.id==="reset"){
+  const b=e.target;
+  if(b.dataset.confirm){A={};rid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);step=0;save();render()}
+  else{b.dataset.confirm=1;b.textContent="Wirklich alles löschen? Nochmal klicken";setTimeout(()=>{if(b.isConnected){delete b.dataset.confirm;b.textContent="Alles löschen und neu beginnen"}},4000)}
+ }
+});
+function onField(e){
+ const el=e.target,id=el.dataset&&el.dataset.id;if(!id)return;const q=Q[id];
+ if(q.type==="range"){A[id]=+el.value;const o=$("#o_"+id);o.textContent=q.fmt(A[id]);o.classList.remove("unset")}
+ else{const v=el.value.trim();A[id]=v||undefined}
+ save();
+}
+$("#survey").addEventListener("input",onField);
+$("#survey").addEventListener("change",onField);
+$("#survey").addEventListener("pointerup",e=>{if(e.target.type==="range")onField(e)});
+
+/* ---------- Tabs ---------- */
+function showTab(t){
+ const ev=t==="eval";$("#survey").hidden=ev;$("#eval").hidden=!ev;
+ $("#tab-survey").setAttribute("aria-selected",!ev);$("#tab-eval").setAttribute("aria-selected",ev);
+}
+$("#tab-survey").onclick=()=>showTab("survey");
+$("#tab-eval").onclick=()=>showTab("eval");
+
+/* ---------- Auswertung ---------- */
+let R=[];
+function addResponses(list,src){
+ let added=0,bad=0;const seen=new Set(R.map(r=>r.rid));
+ list.forEach(p=>{if(p&&p.format===FORMAT&&p.answers){if(!seen.has(p.rid)){R.push(p);seen.add(p.rid);added++}}else bad++});
+ $("#evalMsg").textContent=`${added} Antwort(en) ${src}.`+(bad?` ${bad} Datei(en) konnten nicht gelesen werden.`:"")+` Insgesamt: ${R.length}.`;
+ renderEval();
+}
+function extractJSON(text){
+ try{const j=JSON.parse(text);return Array.isArray(j)?j:[j]}catch(e){}
+ const i=text.indexOf('{"format":"'+FORMAT);   // aus kopiertem Text
+ if(i>=0){try{return[JSON.parse(text.slice(i).trim())]}catch(e){}}
+ return[null];
+}
+function readFiles(files){
+ const fs=[...files];if(!fs.length)return;
+ Promise.all(fs.map(f=>f.text().then(extractJSON).catch(()=>[null]))).then(r=>addResponses(r.flat(),"geladen"));
+}
+$("#files").addEventListener("change",e=>{readFiles(e.target.files);e.target.value=""});
+const drop=$("#drop");
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>readFiles(e.dataTransfer.files));
+$("#clear").onclick=()=>{R=[];$("#evalMsg").textContent="Geleert.";renderEval()};
+$("#demo").onclick=()=>{R=[];addResponses(demoData(22),"als Beispiel erzeugt (keine echten Daten)")};
+
+function median(a){const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function barRow(label,frac,num,acc){return `<div class="bar-row"><span>${esc(label)}</span><div class="bar${acc?" acc":""}"><i style="width:${Math.round(frac*100)}%"></i></div><span class="num">${num}</span></div>`}
+function evalQ(q){
+ const vals=R.map(r=>r.answers[q.id]).filter(v=>!isEmpty(v)),n=vals.length;
+ let h=`<div class="eq"><h4>${q.label} <span class="sub">(${n} Antworten)</span></h4>`;
+ if(!n)return h+`<p class="note">Keine Angaben.</p></div>`;
+ if(q.type==="single"||q.type==="multi"){
+  const c={};q.options.forEach(o=>c[o]=0);vals.forEach(v=>(Array.isArray(v)?v:[v]).forEach(o=>c[o]=(c[o]||0)+1));
+  h+=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([o,k])=>barRow(o,k/n,`${k} (${Math.round(k/n*100)} %)`)).join("");
+ }else if(q.type==="rating"){
+  h+=q.items.map(it=>{const xs=vals.map(v=>v[it]).filter(x=>x);return{it,avg:xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:0,k:xs.length}})
+   .sort((a,b)=>b.avg-a.avg).map(o=>barRow(o.it,o.avg/5,o.k?`Ø ${nf(o.avg)} (${o.k})`:"–",true)).join("");
+ }else if(q.type==="range"){
+  const s=vals.reduce((a,b)=>a+b,0)/n;
+  h+=`<div class="stats"><span>Durchschnitt: <b>${esc(q.fmt(Math.round(s/q.step)*q.step))}</b></span><span>Median: <b>${esc(q.fmt(median(vals)))}</b></span><span>Spanne: ${esc(q.fmt(Math.min(...vals)))} bis ${esc(q.fmt(Math.max(...vals)))}</span></div>`;
+  if(q.id==="budget"){const c=vals.length,ok=x=>Math.round(vals.filter(v=>v>=x).length/c*100);
+   h+=`<p class="note" style="margin:8px 0 0">Mit diesem Budget einverstanden wären: 250 € → ${ok(250)} %, 350 € → ${ok(350)} %, 450 € → ${ok(450)} %, 550 € → ${ok(550)} %</p>`}
+ }else if(q.id==="eigenesZiel"||q.id==="klasse"){
+  const c={};vals.forEach(v=>{const k=v.trim().toLowerCase();c[k]=c[k]||{t:v.trim(),k:0};c[k].k++});
+  h+=`<ul class="texts">`+Object.values(c).sort((a,b)=>b.k-a.k).map(o=>`<li>${esc(o.t)}${o.k>1?` <small>× ${o.k}</small>`:""}</li>`).join("")+`</ul>`;
+ }else{
+  h+=`<ul class="texts">`+R.filter(r=>!isEmpty(r.answers[q.id])).map(r=>`<li>${esc(r.answers[q.id])}${r.answers.name?` <small>– ${esc(r.answers.name)}</small>`:""}</li>`).join("")+`</ul>`;
+ }
+ return h+"</div>";
+}
+function renderEval(){
+ $("#csv").disabled=$("#clear").disabled=!R.length;
+ if(!R.length){$("#evalOut").innerHTML="";return}
+ const vf=R.map(r=>r.answers.vorfreude).filter(x=>x!=null),bu=R.map(r=>r.answers.budget).filter(x=>x!=null);
+ const top=Q.ziele.items.map(it=>{const xs=R.map(r=>(r.answers.ziele||{})[it]).filter(x=>x);return{it,a:xs.length?xs.reduce((s,x)=>s+x,0)/xs.length:0}}).sort((a,b)=>b.a-a.a)[0];
+ let h=`<div class="kpis">
+  <div class="kpi"><b>${R.length}</b><span>Antworten (${R.filter(r=>!r.answers.name).length} anonym)</span></div>
+  <div class="kpi"><b>${vf.length?nf(vf.reduce((a,b)=>a+b,0)/vf.length):"–"}</b><span>Ø Vorfreude (von 10)</span></div>
+  <div class="kpi"><b>${bu.length?nf(median(bu),0)+" €":"–"}</b><span>Median-Budget</span></div>
+  <div class="kpi"><b style="font-size:1.1rem">${top&&top.a?esc(top.it):"–"}</b><span>Beliebtestes Ziel${top&&top.a?" (Ø "+nf(top.a)+")":""}</span></div></div>`;
+ h+=STEPS.map(s=>`<div class="card"><h2>${s.title}</h2><div style="margin-top:14px">`+s.qs.filter(q=>q.id!=="name").map(evalQ).join("")+`</div></div>`).join("");
+ $("#evalOut").innerHTML=h;
+}
+$("#csv").onclick=()=>{
+ const cols=[["Eingereicht",r=>r.eingereicht||""]];
+ Object.values(Q).forEach(q=>{
+  if(q.type==="rating")q.items.forEach(it=>cols.push([`${q.id}: ${it}`,r=>(r.answers[q.id]||{})[it]||""]));
+  else cols.push([q.label,r=>{const v=r.answers[q.id];return v==null?"":Array.isArray(v)?v.join(", "):v}]);
+ });
+ const cell=v=>{v=String(v);return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const csv="﻿"+[cols.map(c=>cell(c[0])).join(";"),...R.map(r=>cols.map(c=>cell(c[1](r))).join(";"))].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="Abschlussfahrt_Auswertung.csv";
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+};
+
+function demoData(n){
+ const pick=(arr,w)=>{if(!w)return arr[Math.floor(Math.random()*arr.length)];let t=w.reduce((a,b)=>a+b,0),r=Math.random()*t;for(let i=0;i<arr.length;i++){r-=w[i];if(r<0)return arr[i]}return arr[0]};
+ const some=(arr,k)=>[...arr].sort(()=>Math.random()-.5).slice(0,1+Math.floor(Math.random()*k));
+ const bias={"Berlin":4.2,"Hamburg":3.4,"München":3.3,"Ostsee (z. B. Rügen)":3.1,"Alpen / Gardasee":3.6,"Prag":3.9,"Amsterdam":4.1,"Barcelona":4.5,"London":4,"Rom":3.7};
+ const out=[];
+ for(let i=0;i<n;i++){
+  const z={};Q.ziele.items.forEach(it=>{if(Math.random()<.85)z[it]=Math.max(1,Math.min(5,Math.round(bias[it]+(Math.random()*2.4-1.2))))});
+  out.push({format:FORMAT,version:1,rid:"demo"+i,eingereicht:new Date().toISOString(),answers:{
+   name:Math.random()<.4?"":pick(["Lea","Jonas","Mia","Ben","Emma","Paul","Sofia","Noah","Lina","Elias"])+" "+String.fromCharCode(65+i%26)+".",
+   klasse:pick(["10a","10b"]),vorfreude:4+Math.floor(Math.random()*7),
+   zweck:some(Q.zweck.options,3),art:some(Q.art.options,2),region:pick(Q.region.options,[3,5,2]),ziele:z,
+   eigenesZiel:Math.random()<.3?pick(["Kopenhagen","Wien","Lissabon","Budapest","Paris"]):"",
+   dauer:pick(Q.dauer.options,[2,4,5,2]),zeitraum:some(Q.zeitraum.options.slice(0,3),2),
+   budget:200+25*Math.floor(Math.random()*15),anreise:pick(Q.anreise.options,[4,3,3,2]),
+   unterkunft:some(Q.unterkunft.options,2),zimmer:pick(Q.zimmer.options,[3,6,2,2]),
+   aktivitaeten:some(Q.aktivitaeten.options,5),freizeit:10*(3+Math.floor(Math.random()*6)),
+   highlight:Math.random()<.5?pick(["Party am letzten Abend","Gemeinsam am Strand","Musical besuchen","Klettern im Hochseilgarten","Stadt bei Nacht"]):"",
+   mithilfe:Math.random()<.25?["Lieber nicht"]:some(Q.mithilfe.options.slice(0,5),2),geld:some(Q.geld.options,3),
+   essen:pick(Q.essen.options,[12,4,1,1]),hinweise:Math.random()<.3?pick(["Bitte nicht zu teuer.","Ich fände es gut, wenn alle Zimmer auf einem Flur sind.","Bitte genug Freizeit einplanen!"]):""}});
+  Object.keys(out[i].answers).forEach(k=>{if(isEmpty(out[i].answers[k]))delete out[i].answers[k]});
+ }
+ return out;
+}
+
+render();
+</script>
+</body>
+</html>
